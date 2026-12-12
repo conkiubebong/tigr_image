@@ -53,6 +53,8 @@ try {
     Step 'check_gif' { & $Python -B tests/check_gif.py $gif --work $work }
     Step 'check_gif_encode' { & $Python -B tests/check_gif_encode.py $gifEncode $gif --work $work }
     Step 'check_tiff' { & $Python -B tests/check_tiff.py $tiff --work $work }
+    $bmp = Build "$tests\bmp_driver.tg" 'bmp' $rel
+    Step 'check_bmp' { & $Python -B tests/check_bmp.py $bmp }
 
     $encoder = Build "$tests\png_encode.tg" 'png-encode' @('--release')
     $enc = Join-Path $work 'enc'

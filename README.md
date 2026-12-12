@@ -1,6 +1,6 @@
 # Tigr Image
 
-Read and write PNG and GIF images, decode APNG and TIFF pages, in pure Tigr.
+Read and write PNG, GIF and BMP images, decode APNG and TIFF pages, in pure Tigr.
 
 ## Install
 
@@ -33,6 +33,7 @@ print(img.width, img.height, img.pixel_r(0, 0), img.pixel_a(0, 0))
 | [`image.png_encoder`](image/docs/png.md#encoding) | PNG encoding | No |
 | [`image.png_animation`](image/docs/apng.md) | APNG decoding | No |
 | [`image.gif`](image/docs/gif.md) | GIF decoding, encoding and quantization | No |
+| [`image.bmp`](image/docs/bmp.md) | BMP probing, decoding and encoding | No |
 | [`image.tiff`](image/docs/tiff.md) | TIFF and BigTIFF decoding | No |
 
 [All documentation](image/docs/README.md), including [platforms and testing](image/docs/developers.md).
