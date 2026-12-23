@@ -14,7 +14,7 @@
     "rgba",
     "bitmap"
   ],
-  "latest": "v0.3.0",
+  "latest": "v0.3.1",
   "versions": {
     "v0.1.6": {
       "date": "2026-12-11",
@@ -39,6 +39,15 @@
       "url": "https://github.com/conkiubebong/tigr_image/releases/download/v0.3.0/tigr_image-v0.3.0.zip",
       "sha256": "36fd3a445073a5e2c88696e634ace6dfe6ea3d3cb28ff04b8cf6f0930ba8400b",
       "date": "2026-12-15",
+      "dependencies": {
+        "tigr_checksums": "v0.3.1",
+        "tigr_deflate": "v0.4.0"
+      }
+    },
+    "v0.3.1": {
+      "url": "https://github.com/conkiubebong/tigr_image/releases/download/v0.3.1/tigr_image-v0.3.1.zip",
+      "sha256": "6537b97880554ea1cd5fcdbe808234c28b04c681dd967e92adc73af334478b47",
+      "date": "2026-12-24",
       "dependencies": {
         "tigr_checksums": "v0.3.1",
         "tigr_deflate": "v0.4.0"
