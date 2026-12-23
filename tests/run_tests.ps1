@@ -16,6 +16,12 @@ if (-not $Python) {
     $candidates = @('python', 'python3') + @(Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
 }
 $Python = $null
+# A CI runner starts without the oracle packages and without tigr_bytesutil, a dependency of tigr_deflate.
+if ($env:GITHUB_ACTIONS) {
+    python -m pip install --quiet numpy Pillow tifffile imagecodecs
+    $util = Join-Path (Split-Path -Parent $root) 'tigr_bytesutil'
+    if (-not (Test-Path $util)) { git clone --quiet --depth 1 --branch v0.2.1 https://github.com/conkiubebong/tigr_bytesutil.git $util }
+}
 foreach ($c in $candidates) {
     try { & $c -c "import $modules" 2>$null | Out-Null; if ($LASTEXITCODE -eq 0) { $Python = $c; break } } catch { }
 }
@@ -53,7 +59,8 @@ try {
     Step 'check_gif' { & $Python -B tests/check_gif.py $gif --work $work }
     Step 'check_gif_encode' { & $Python -B tests/check_gif_encode.py $gifEncode $gif --work $work }
     Step 'check_tiff' { & $Python -B tests/check_tiff.py $tiff --work $work }
-    $bmp = Build "$tests\bmp_driver.tg" 'bmp' $rel
+    # The driver skips argv[0] only when the executable is named bmp-test.
+    $bmp = Build "$tests\bmp_driver.tg" 'bmp-test' $rel
     Step 'check_bmp' { & $Python -B tests/check_bmp.py $bmp }
 
     $encoder = Build "$tests\png_encode.tg" 'png-encode' @('--release')
